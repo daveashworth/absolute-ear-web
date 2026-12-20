@@ -1,0 +1,129 @@
+---
+import PhoneMockup from './PhoneMockup.tsx'
+
+const steps = [
+  {
+    name: 'Listen', image: 'home', alt: 'Coda at the piano above the first lesson, The Major Triad.',
+    title: 'Start with', accent: 'three notes.',
+    body: 'Tap C, E, and G on the piano. Coda follows along, then steps aside when you’re ready to name a note by ear.',
+  },
+  {
+    name: 'Compare', image: 'miss', alt: 'A quiz answer showing E as the note played and G as the one chosen.',
+    title: 'Hear the', accent: 'difference.',
+    body: 'Was that E or G? Play the note you heard next to the one you chose. Listen as often as you like before moving on to the next question.',
+  },
+  {
+    name: 'Review', image: 'results', alt: 'The lesson ends with a short piano phrase built from E, G, E, and C.',
+    title: 'End with', accent: 'a little music.',
+    body: 'Revisit any notes you missed, or play your coda. It’s a short musical phrase made from sounds in the lesson you just finished.',
+  },
+  {
+    name: 'Progress', image: 'sounds', alt: 'Progress for E, heard on its own and in melodies.',
+    title: 'Find your', accent: 'next step.',
+    body: 'You might recognize E on its own but lose it in a melody. See how you hear it both ways, play each example, and decide what to practice next.',
+  },
+]
+---
+
+<section id="app" aria-label="How it works">
+  <div class="wrap tour">
+    <div class="copy">
+      <p class="label">Inside Larkstep</p>
+      <div class="grid" aria-live="polite" aria-atomic="true">
+        {steps.map(({ title, accent, body }, i) => (
+          <div class="step" aria-hidden={i !== 0 ? 'true' : 'false'}>
+            <h2 class="display">{title}<br /><em>{accent}</em></h2>
+            <p>{body}</p>
+          </div>
+        ))}
+      </div>
+      <div class="steps" role="group" aria-label="App previews">
+        {steps.map(({ name }, i) => <button aria-pressed={i === 0 ? 'true' : 'false'}>{name}</button>)}
+      </div>
+    </div>
+    <div class="preview">
+      <PhoneMockup screens={steps} />
+    </div>
+  </div>
+</section>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('.steps button')
+  const descriptions = document.querySelectorAll<HTMLElement>('.step')
+  const screenshots = document.querySelectorAll('.phone img')
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => {
+      tabs.forEach((item, i) => {
+        item.setAttribute('aria-pressed', String(i === index))
+        descriptions[i].setAttribute('aria-hidden', String(i !== index))
+        screenshots[i].setAttribute('aria-hidden', String(i !== index))
+      })
+    })
+  })
+</script>
+
+<style>
+  section { overflow: hidden; }
+  .tour {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 6%;
+    padding-block: clamp(5rem, 8vw, 8rem);
+  }
+  .copy { max-width: 29rem; margin-left: 6%; }
+  .step { grid-area: 1 / 1; }
+  .step[aria-hidden=true] { visibility: hidden; }
+  .step p {
+    font-size: clamp(1.0625rem, 1.45vw, 1.25rem);
+    line-height: 1.6;
+    margin-top: 1.5rem;
+    color: var(--color-muted);
+    text-wrap: pretty;
+  }
+  .steps { display: flex; justify-content: space-between; border-bottom: 1px solid var(--color-rule); margin-top: 2rem; }
+  button {
+    font-size: clamp(.875rem, 1.3vw, 1rem);
+    padding: 1rem 0;
+    font-weight: 600;
+    border-bottom: 3px solid transparent;
+    color: var(--color-muted);
+    margin-bottom: -1px;
+    transition: color .2s, border-color .2s;
+  }
+  button:hover, [aria-pressed=true] { color: var(--color-accent); border-color: currentColor; }
+  .preview { display: grid; place-items: center; isolation: isolate; position: relative; }
+  .preview::before, .preview::after { content: ''; position: absolute; z-index: -1; }
+  .preview::before {
+    width: 145%;
+    aspect-ratio: 1;
+    background: radial-gradient(closest-side, #8ee7dcb3, transparent);
+  }
+  .preview::after {
+    background: url('/images/staff.svg') center / contain no-repeat;
+    width: 175%;
+    aspect-ratio: 3.2;
+    opacity: .27;
+    transform: rotate(-12deg);
+    mask-image: linear-gradient(to right, transparent 14%, black 35%);
+    pointer-events: none;
+  }
+  .preview :global(.phone) {
+    display: grid;
+    width: clamp(15.5rem, 21vw, 18.5rem);
+    border: 6px solid #101518;
+    border-radius: 16% / 7.6%;
+    overflow: hidden;
+    box-shadow: 0 0 0 2px #788185, 0 0 0 3px #37464f, 0 32px 50px -18px #06283a55;
+  }
+  .preview :global(.phone img) { grid-area: 1 / 1; width: 100%; height: auto; transition: opacity .25s; }
+  .preview :global([aria-hidden=true]) { opacity: 0; }
+  @media (max-width: 760px) {
+    .tour { grid-template-columns: 100%; gap: 2.4rem; padding-block: 4rem; text-align: center; }
+    .copy { width: 100%; margin: auto; }
+    .steps { margin-top: .75rem; }
+    .step p { margin-top: 1rem; font-size: 1rem; }
+    .preview :global(.phone) { width: 13rem; }
+    .preview::after { mask-image: none; }
+  }
+</style>

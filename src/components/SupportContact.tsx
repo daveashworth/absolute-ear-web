@@ -19,26 +19,8 @@ export default function SupportContact() {
     <div>
       <a
         href={href}
-        aria-label="Send an email to Absolute Ear support"
-        style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '10px',
-          padding: '13px 24px',
-          background: 'var(--color-accent)',
-          color: 'var(--color-surface)',
-          borderRadius: '12px',
-          fontWeight: 600,
-          fontSize: '15px',
-          textDecoration: 'none',
-          transition: 'opacity 0.15s, transform 0.1s',
-          opacity: ready ? 1 : 0.5,
-          pointerEvents: ready ? 'auto' : 'none',
-        }}
-        onMouseEnter={(e) => { (e.currentTarget as HTMLAnchorElement).style.opacity = '0.88' }}
-        onMouseLeave={(e) => { (e.currentTarget as HTMLAnchorElement).style.opacity = '1' }}
-        onMouseDown={(e) => { (e.currentTarget as HTMLAnchorElement).style.transform = 'scale(0.97)' }}
-        onMouseUp={(e) => { (e.currentTarget as HTMLAnchorElement).style.transform = 'scale(1)' }}
+        className="pill bg-accent text-white hover:bg-ink aria-disabled:pointer-events-none aria-disabled:opacity-50"
+        aria-disabled={!ready}
       >
         {/* Mail icon */}
         <svg width="17" height="13" viewBox="0 0 17 13" fill="none" aria-hidden="true">
@@ -48,11 +30,7 @@ export default function SupportContact() {
         Email support
       </a>
 
-      {ready && (
-        <p style={{ marginTop: '12px', fontSize: '13px', color: 'var(--color-text-3)', fontFamily: 'var(--font-mono)' }}>
-          {label}
-        </p>
-      )}
+      {ready && <p className="mt-3 text-sm text-muted">{label}</p>}
     </div>
   )
 }
