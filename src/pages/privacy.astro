@@ -3,13 +3,13 @@ import Layout from '../layouts/Layout.astro'
 import LegalNav from '../components/LegalNav.astro'
 import SiteFooter from '../components/SiteFooter.astro'
 
-const EFFECTIVE_DATE = 'March 1, 2026'
+const EFFECTIVE_DATE = 'December 21, 2026'
 const CONTACT_EMAIL = 'privacy@absoluteear.com'
 ---
 
 <Layout
-  title="Privacy Policy | Absolute Ear"
-  description="Privacy policy for the Absolute Ear app."
+  title="Privacy Policy | Absolute Ear and Larkstep"
+  description="How Absolute Ear and Larkstep handle practice, sign-in and purchase data, and how to request deletion."
 >
   <LegalNav pageTitle="Privacy Policy" />
 
@@ -22,17 +22,18 @@ const CONTACT_EMAIL = 'privacy@absoluteear.com'
       </div>
       <h1 class="mb-6">Privacy Policy</h1>
       <p class="lead">
-        Absolute Ear is an ear training app that helps you develop reliable pitch recognition through
-        progressive, focused practice. This policy explains what information we collect, how we use
-        it, and your choices. We keep things short and plain.
+        Absolute Ear becomes Larkstep in version 2.0. This policy covers both names.
+        Guest practice stays on your device. Signing in lets you sync it.
+        We check purchase access even if you don’t sign in.
       </p>
+      <p><a href="#delete-account">How to delete your account and data</a></p>
 
       <hr class="divider" />
 
       <section>
         <h2>1. Who we are</h2>
         <p>
-          Absolute Ear is operated by an independent developer. If you have privacy questions,
+          3 Bit Forge LLC operates the app. If you have privacy questions,
           email us at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
         </p>
       </section>
@@ -42,47 +43,53 @@ const CONTACT_EMAIL = 'privacy@absoluteear.com'
 
         <h3>If you use the app as a guest</h3>
         <p>
-          You can use Absolute Ear without creating an account. In guest mode we do not collect
-          your name, email address, or any other personally identifiable information. Your practice
-          progress is stored only on your device.
+          You can practice without giving us your name or email. We save your lesson results
+          and settings on this device. If you sign in to a new account, the app can upload
+          that progress. If your account already has saved progress, it replaces the guest
+          progress on this device.
         </p>
 
         <h3>If you create an account</h3>
         <p>We collect the following depending on the sign-in method you choose:</p>
         <ul>
           <li>
-            <strong>Sign in with Apple</strong> — Apple shares your name and either your real
-            email address or an anonymized relay address, depending on the privacy setting you
-            choose in the Apple sign-in prompt.
+            <strong>Apple:</strong> We receive an account identifier and, when available,
+            your name and email address. You can use Apple’s private relay address.
           </li>
           <li>
-            <strong>Sign in with Google</strong> — Google shares your name and email address.
+            <strong>Google:</strong> We receive an account identifier, your email address
+            and your name when available.
           </li>
           <li>
-            <strong>Email (one-time code)</strong> — We receive the email address you enter to
-            send your sign-in code.
+            <strong>Email:</strong> We use Resend to deliver a one-time code to the
+            address you enter. The code expires after 15 minutes.
           </li>
         </ul>
         <p>
-          Once signed in, we store your account information and practice data (session history,
-          accuracy scores, streaks, badges, and progress through modules) on our backend, which is
-          powered by <strong>Convex</strong> (convex.dev).
+          When you sign in, we use Convex to save your account details, including any display
+          name you choose. We link lesson history, answers, scores, badges, progress and settings
+          to your account so you can continue on another device.
         </p>
 
-        <h3>Subscription data</h3>
+        <h3>Purchases and access to Pro</h3>
         <p>
-          Subscriptions are processed entirely through the Apple App Store and Google Play. We
-          receive a confirmation of your subscription status but never see or store your payment
-          card details.
+          Apple or Google processes your payments. We don’t receive your card details.
+          We use RevenueCat to check and restore subscriptions and one-time purchases.
+          It processes store receipts or purchase tokens, product and transaction IDs,
+          purchase dates and subscription status.
         </p>
-
-        <h3>Crash and error data</h3>
         <p>
-          We use <strong>Sentry</strong> (sentry.io) to capture crash reports and error logs. Crash
-          reporting is always on and cannot be disabled. When a crash occurs, Sentry automatically
-          collects technical information such as the device type, operating system version, app
-          version, and a stack trace. This data does not include your name or email address, but
-          may include a randomly generated device identifier assigned by Sentry.
+          RevenueCat assigns a random app user ID before you sign in. When you sign in,
+          we send your account ID to RevenueCat, which can link your purchase history to your
+          account. The app does not send your name, email or lesson results to RevenueCat.
+          RevenueCat receives app and device information such as the operating system and app
+          version. It can infer your country from your IP address for purchase reporting.
+          The app does not request your precise location.
+        </p>
+        <h3>When you contact us</h3>
+        <p>
+          We receive your email address and any details you choose to include in your message.
+          Please don’t send passwords, sign-in codes or payment card numbers.
         </p>
       </section>
 
@@ -90,8 +97,8 @@ const CONTACT_EMAIL = 'privacy@absoluteear.com'
         <h2>3. How we use your information</h2>
         <ul>
           <li>To operate your account and sync your practice progress across devices.</li>
-          <li>To deliver and manage your subscription.</li>
-          <li>To diagnose and fix crashes and bugs.</li>
+          <li>To verify purchases, prevent fraud and restore access to Pro.</li>
+          <li>To understand purchases and renewals, including trends by country.</li>
           <li>To respond to support or privacy requests you send us.</li>
         </ul>
         <p>
@@ -102,73 +109,54 @@ const CONTACT_EMAIL = 'privacy@absoluteear.com'
 
       <section>
         <h2>4. Third-party services</h2>
-        <p>
-          The following services may receive some of the data described above. Each has its own
-          privacy policy.
-        </p>
-        <table>
-          <thead>
-            <tr>
-              <th>Service</th>
-              <th>Purpose</th>
-              <th>Data shared</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Convex</td>
-              <td>Backend and database</td>
-              <td>Account info, practice data</td>
-            </tr>
-            <tr>
-              <td>Sentry</td>
-              <td>Crash reporting</td>
-              <td>Device info, error logs</td>
-            </tr>
-            <tr>
-              <td>Apple</td>
-              <td>Sign-in, payments</td>
-              <td>Name, email (if Apple sign-in), subscription status</td>
-            </tr>
-            <tr>
-              <td>Google</td>
-              <td>Sign-in</td>
-              <td>Name, email (if Google sign-in)</td>
-            </tr>
-          </tbody>
-        </table>
+        <ul>
+          <li><strong>Convex</strong> stores account details, practice history and settings for sync.</li>
+          <li><strong>Resend</strong> receives your email address and sign-in message to deliver your code.</li>
+          <li><strong>RevenueCat</strong> uses user IDs, purchases, app and device information and
+            IP-derived country for purchase checks and analytics.</li>
+          <li><strong>Apple and Google</strong> process sign-in details and store transactions,
+            depending on the features you use.</li>
+        </ul>
       </section>
 
       <section>
         <h2>5. Children's privacy</h2>
         <p>
-          Absolute Ear does not target children under 13, but we recognize that younger users may
-          use the app under parental supervision. We do not knowingly collect personal information
-          from children under 13.
-        </p>
-        <p>
-          Because a full guest mode is available — requiring no account and no personal data — young
-          learners can practice freely without providing any information to us. If a child creates
-          an account, the account holds only an email address and practice scores.
-        </p>
-        <p>
-          The app contains no advertising, no social features, and no violent or mature content.
-          It is suitable for all ages.
-        </p>
-        <p>
-        If you believe we have inadvertently received personal information from a child under 13,
+          The app is not directed to children under 13. We do not knowingly collect personal
+          information from children under 13. If you believe we have received such information,
           please contact us at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and we will
           delete it promptly.
         </p>
       </section>
 
-      <section>
-        <h2>6. Data retention</h2>
+      <section id="delete-account">
+        <h2>6. Delete your account and data</h2>
+        <p>To delete your Larkstep (Absolute Ear) account, choose either option:</p>
+        <ul>
+          <li><strong>In the app:</strong> Open Settings. Under Account, tap your name or
+            Account and plan. Choose Delete Account and confirm both prompts.</li>
+          <li><strong>Without the app:</strong> Email
+            <a href={`mailto:${CONTACT_EMAIL}?subject=Account%20deletion`}>{CONTACT_EMAIL}</a>
+            to request deletion. We may need to verify that the account is yours.</li>
+        </ul>
         <p>
-          We keep your account data for as long as your account exists. Crash and error data is
-          retained according to Sentry's default retention policy (90 days for free plans).
-          When you delete your account, your personal data and practice history are deleted
-          immediately from your device and our backend database.
+          We keep your synced data while you have an account. Deletion removes your account,
+          synced practice history and settings from our active Convex database. Deleting from
+          the app also clears app data on that device.
+        </p>
+        <p>
+          Signing out can leave a local
+          copy of your progress and settings on that device. To remove local copies, including
+          guest data, clear the app’s storage or delete the app on each device. Uninstalling
+          the app does not delete your online account.
+        </p>
+        <p>
+          <strong>Deleting your account does not cancel a subscription.</strong> Manage renewals
+          in the App Store or Google Play. Account deletion does not automatically erase the
+          separate customer record in RevenueCat or the store’s transaction history. Contact us
+          to request deletion of your RevenueCat record. We may need transaction details to
+          find it. Some records may need to be kept for legal, accounting or fraud prevention
+          purposes. Apple and Google manage their own purchase records.
         </p>
       </section>
 
@@ -176,14 +164,12 @@ const CONTACT_EMAIL = 'privacy@absoluteear.com'
         <h2>7. Your rights and choices</h2>
         <ul>
           <li>
-            <strong>Access or correction</strong> — Email us and we will tell you what data we hold
+            <strong>Access or correction:</strong> Email us and we will tell you what data we hold
             for your account and correct any inaccuracies.
           </li>
           <li>
-            <strong>Deletion</strong> — You can delete your account directly in the app. This
-            immediately and permanently removes your personal data and practice history from your
-            device and our backend database. You can also request deletion by emailing
-            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+            <strong>Deletion:</strong> Follow the <a href="#delete-account">account deletion steps</a>
+            or email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
           </li>
         </ul>
         <p>
@@ -195,9 +181,8 @@ const CONTACT_EMAIL = 'privacy@absoluteear.com'
       <section>
         <h2>8. Security</h2>
         <p>
-          Your data is transmitted over HTTPS and stored on Convex's infrastructure, which uses
-          industry-standard security practices. No method of transmission or storage is 100%
-          secure, but we take reasonable steps to protect your information.
+          The app encrypts data in transit to our service providers. No method of transmission
+          or storage is completely secure.
         </p>
       </section>
 
@@ -283,41 +268,12 @@ const CONTACT_EMAIL = 'privacy@absoluteear.com'
   }
 
   a {
-    color: var(--color-accent);
+    color: #006f79;
     overflow-wrap: anywhere;
     text-decoration: underline;
     text-underline-offset: 3px;
   }
 
-  table {
-    overflow-wrap: anywhere;
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.875rem;
-    margin-top: 0.5rem;
-    margin-bottom: 0.875rem;
-  }
-
-  th {
-    text-align: left;
-    font-weight: 600;
-    color: #0f1115;
-    padding: 0.5rem 0.75rem;
-    border-bottom: 2px solid #e2e4e8;
-  }
-
-  td {
-    color: #3d4451;
-    padding: 0.5rem 0.75rem;
-    border-bottom: 1px solid #e2e4e8;
-    vertical-align: top;
-  }
-
-  tr:last-child td {
-    border-bottom: none;
-  }
-
-  @media (max-width: 480px) {
-    th, td { padding-inline: .25rem; }
-  }
+  :global(html:has(#delete-account:target)) { scroll-behavior: auto; }
+  #delete-account { scroll-margin-top: 7rem; }
 </style>
