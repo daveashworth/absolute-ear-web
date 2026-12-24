@@ -1,0 +1,13 @@
+{
+  "name": "larkstep-redirects",
+  "main": "index.js",
+  "compatibility_date": "2026-12-24",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "www.larkstep.app", "custom_domain": true },
+    { "pattern": "getlarkstep.com", "custom_domain": true },
+    { "pattern": "www.getlarkstep.com", "custom_domain": true },
+    { "pattern": "absoluteear.com", "custom_domain": true },
+    { "pattern": "www.absoluteear.com", "custom_domain": true }
+  ]
+}
