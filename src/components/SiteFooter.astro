@@ -1,64 +1,31 @@
 ---
 import LogoMark from './LogoMark.astro'
 
-interface Props {
-  activePage?: 'support' | 'privacy' | 'terms'
-}
-
-const { activePage } = Astro.props
+interface Props { activePage?: 'support' | 'privacy' | 'terms' }
+const links = { support: 'Support', privacy: 'Privacy Policy', terms: 'Terms of Service' }
 ---
 
-<footer
-  class="py-10 px-6"
-  style="background: var(--color-dark-bg); border-top: 1px solid var(--color-dark-border);"
->
-  <div
-    class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
-  >
-    <div class="flex items-center gap-3" style="opacity: 0.65;">
-      <LogoMark size="sm" />
-      <span style="font-size: 14px; color: var(--color-dark-text-3);">Absolute Ear</span>
+<footer class="night">
+  <div class="wrap border-t border-white/15 py-10">
+    <div class="flex items-center justify-between gap-6 flex-wrap">
+      <LogoMark />
+      <nav aria-label="Footer" class="flex flex-wrap gap-x-5 gap-y-2 text-sm sm:gap-8">
+        {Object.entries(links).map(([page, title]) => (
+          <a href={`/${page}/`} aria-current={page === Astro.props.activePage ? 'page' : undefined}>{title}</a>
+        ))}
+      </nav>
     </div>
-
-    <nav aria-label="Footer navigation">
-      <div class="flex items-center gap-5">
-        <a
-          href="/support"
-          class="footer-link"
-          aria-current={activePage === 'support' ? 'page' : undefined}
-        >Support</a>
-        <a
-          href="/privacy"
-          class="footer-link"
-          aria-current={activePage === 'privacy' ? 'page' : undefined}
-        >Privacy Policy</a>
-        <a
-          href="/terms"
-          class="footer-link"
-          aria-current={activePage === 'terms' ? 'page' : undefined}
-        >Terms of Service</a>
-      </div>
-    </nav>
+    <div class="credits flex flex-wrap justify-between gap-2 mt-7 text-xs leading-relaxed">
+      <p>Made by Dave Ashworth in Bulverde, Texas.</p>
+      {!Astro.props.activePage && (
+        <p>Salamander Grand Piano by Alexander Holm, sampled and transposed under
+          <a href="https://creativecommons.org/licenses/by/3.0/" class="underline underline-offset-2">CC BY 3.0</a>.</p>
+      )}
+    </div>
   </div>
 </footer>
 
 <style>
-  .footer-link {
-    font-size: 13px;
-    color: var(--color-dark-text-3);
-    font-family: var(--font-mono);
-    text-decoration: none;
-    transition: color 0.15s;
-  }
-
-  .footer-link:hover,
-  .footer-link[aria-current="page"] {
-    color: var(--color-dark-text-2);
-  }
-
-  .footer-link:focus-visible {
-    outline: 2px solid var(--color-dark-accent);
-    outline-offset: 3px;
-    border-radius: 3px;
-  }
+  .credits { color: #aac1c7; }
+  a:hover, a[aria-current] { color: var(--color-mint); }
 </style>

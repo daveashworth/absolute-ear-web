@@ -8,7 +8,7 @@ const CONTACT_EMAIL = 'legal@absoluteear.com'
 ---
 
 <Layout
-  title="Terms of Service — Absolute Ear"
+  title="Terms of Service | Absolute Ear"
   description="Terms of Service for the Absolute Ear app."
 >
   <LegalNav pageTitle="Terms of Service" />
@@ -17,12 +17,10 @@ const CONTACT_EMAIL = 'legal@absoluteear.com'
   <main id="main-content" style="background:#f7f7f5; min-height:100dvh;">
     <div class="max-w-2xl mx-auto px-6 py-16 sm:py-24">
 
-      <p style="font-size:13px; color:#8d96a5; font-family:var(--font-mono); margin-bottom:1rem;">
+      <div class="label">
         Effective {EFFECTIVE_DATE}
-      </p>
-      <h1 style="font-size:clamp(2rem,5vw,3rem); font-weight:700; letter-spacing:-0.03em; color:#0f1115; line-height:1.1; margin-bottom:1.5rem;">
-        Terms of Service
-      </h1>
+      </div>
+      <h1 class="mb-6">Terms of Service</h1>
       <p class="lead">
         These Terms of Service govern your use of Absolute Ear, an ear training app for iOS and Android.
         Please read them carefully. By using the app you agree to be bound by these Terms.
@@ -405,6 +403,7 @@ const CONTACT_EMAIL = 'legal@absoluteear.com'
   }
 
   ul {
+    list-style: disc;
     padding-left: 1.25rem;
     margin-bottom: 0.875rem;
   }
@@ -417,7 +416,8 @@ const CONTACT_EMAIL = 'legal@absoluteear.com'
   }
 
   a {
-    color: #0e9aa7;
+    color: var(--color-accent);
+    overflow-wrap: anywhere;
     text-decoration: underline;
     text-underline-offset: 3px;
   }

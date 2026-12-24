@@ -1,0 +1,117 @@
+---
+const changes = [
+  {
+    topic: 'First listen',
+    before: 'A short tour explained how to practice.',
+    now: 'Play C, E, and G, then match a mystery note by ear. No one’s keeping score.',
+  },
+  {
+    topic: 'Home',
+    before: 'The Continue card suggested your next lesson.',
+    now: 'Choose a lesson and the piano changes with it. Try its notes, intervals, or chords as Coda follows each key you play.',
+  },
+  {
+    topic: 'Feedback',
+    before: 'The quiz showed the right answer.',
+    now: 'Play the original melody or chord progression, then yours. Or listen to just the notes or chords that differ.',
+  },
+  {
+    topic: 'Results',
+    before: 'You saw your score and could try again.',
+    now: 'Replay any question you missed. If you chose G instead of E, your lesson can end with a four-beat coda: E, G, E, C.',
+  },
+  {
+    topic: 'Stats',
+    before: 'Charts tracked your accuracy by note and lesson.',
+    now: 'Do you recognize E more often on its own or in a melody? Compare your scores and play both examples right from Stats.',
+  },
+  {
+    topic: 'Badges',
+    before: 'Badges showed what you earned and when.',
+    now: 'Some badges hide music on the back. Flip “Order Matters” to play the same four chords from two different starting points.',
+  },
+]
+---
+
+<section id="absolute-ear" class="wrap" aria-labelledby="story-title">
+  <div class="story">
+    <div>
+      <div class="marks" aria-hidden="true">
+        <img src="/images/absolute-ear.webp" width="64" height="64" alt="" loading="lazy" />
+        <svg width="132" height="64" viewBox="0 0 132 64" fill="currentColor">
+          <path d="M0 12h132M0 22h132M0 32h132M0 42h132M0 52h132" stroke="currentColor" opacity=".26" />
+          <path d="M44 18Q64 -3 88 13Q64 2 44 18" />
+          <ellipse cx="44" cy="27" rx="7" ry="4.6" transform="rotate(-23 44 27)" />
+          <ellipse cx="88" cy="22" rx="7" ry="4.6" transform="rotate(-23 88 22)" />
+          <path d="M38 28v32M82 23v32" stroke="currentColor" stroke-width="1.5" />
+        </svg>
+        <img src="/images/swift.webp" width="64" height="64" alt="" loading="lazy" />
+      </div>
+      <h2 id="story-title" class="display">From Absolute Ear<br />to <em>Larkstep.</em></h2>
+    </div>
+    <div>
+      <p><em>Lark</em> is for Coda, the songbird at the piano. A <em>step</em> takes you from one note to the next in a scale, like C&nbsp;to&nbsp;D. It’s also a reminder to learn at your own pace.</p>
+      <p>We kept all six chapters of Absolute Ear. Now, when you mix up two notes, you can hear them side by side and even turn them into a little music.</p>
+    </div>
+  </div>
+
+  <table aria-label="What’s changed since Absolute Ear">
+    <thead>
+      <tr>
+        <th scope="col" class="label">What’s new</th>
+        <th scope="col" class="label">Absolute Ear</th>
+        <th scope="col" class="label">Larkstep</th>
+      </tr>
+    </thead>
+    <tbody>
+      {changes.map(({ topic, before, now }) => (
+        <tr>
+          <th scope="row">{topic}</th>
+          <td><span aria-hidden="true">Then</span>{before}</td>
+          <td><span aria-hidden="true">Now</span>{now}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</section>
+
+<style>
+  section { padding: clamp(5rem, 8vw, 8rem) min(2.4%, 2.125rem); }
+  .story { display: grid; grid-template-columns: 46% 1fr; align-items: center; gap: 6%; }
+  .marks { display: flex; align-items: center; color: var(--color-accent); margin-bottom: 2rem; }
+  .marks img { border-radius: 23%; box-shadow: 0 4px 12px #06283a1a, 0 0 0 1px #06283a0d; }
+  h2 { font-size: min(4.55vw, 4.125rem); }
+  p { color: var(--color-muted); font-size: clamp(1.0625rem, 1.4vw, 1.25rem); line-height: 1.6; text-wrap: pretty; }
+  p em { font: italic 500 1.22em/1 var(--font-serif); }
+  p + p { margin-top: 1.25rem; }
+
+  table { width: 100%; margin-top: clamp(3rem, 5vw, 5rem); text-align: left; }
+  tr { border-bottom: 1px solid var(--color-rule); }
+  th { text-align: inherit; }
+  thead th { padding-bottom: 1rem; }
+  thead th:first-child { width: 19%; }
+  thead th:nth-child(2) { width: 33%; }
+  tbody th { font: 500 clamp(1.45rem, 2vw, 1.875rem)/1.2 var(--font-serif); letter-spacing: -.02em; }
+  tbody th, td { padding-block: 1.35rem; }
+  td { line-height: 1.55; text-wrap: pretty; font-size: clamp(1rem, 1.24vw, 1.125rem); }
+  th:nth-child(2), td:first-of-type { color: var(--color-muted); padding-right: 4%; }
+  td span { display: none; }
+
+  @media (max-width: 760px) {
+    section { max-width: 29rem; padding: 4rem 0; }
+    .story { grid-template-columns: 100%; gap: 1.5rem; }
+    .marks { justify-content: center; margin-bottom: 1.5rem; }
+    .marks img { width: 3.5rem; }
+    h2 { text-align: center; font-size: min(10.6vw, 3rem); }
+    p { font-size: 1rem; }
+    table { margin-top: 2rem; }
+    thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+    tbody tr { display: grid; gap: .65rem; padding-block: 1.4rem; }
+    tbody tr:first-child { border-top: 1px solid var(--color-rule); }
+    tbody th, td, td:first-of-type { padding: 0; }
+    tbody th { font-size: 1.65rem; }
+    td { display: grid; grid-template-columns: 3.5rem 1fr; }
+    td span { display: block; font-size: .7rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; margin-top: .3rem; }
+    td:last-child span { color: var(--color-accent); }
+  }
+</style>
