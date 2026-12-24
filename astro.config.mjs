@@ -3,7 +3,7 @@ import react from '@astrojs/react'
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
-  site: 'https://larkstep.app',
+  site: 'https://www.absoluteear.com',
   integrations: [react()],
   vite: {
     plugins: [tailwindcss()],
