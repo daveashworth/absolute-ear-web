@@ -12,7 +12,28 @@ const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.pianoe
 ---
 
 <Layout>
+  <script is:inline>
+    // Match the January 12 midnight Central price reset, including in open tabs.
+    (() => {
+      const end = Date.parse('2027-01-12T00:00:00-06:00')
+      let timer
+      function refreshOffer() {
+        clearTimeout(timer)
+        const remaining = end - Date.now()
+        document.documentElement.classList.toggle('launch', remaining > 0)
+        if (remaining > 0) timer = setTimeout(refreshOffer, Math.min(remaining, 86400000))
+      }
+      refreshOffer()
+      window.addEventListener('pageshow', refreshOffer)
+      document.addEventListener('visibilitychange', refreshOffer)
+    })()
+  </script>
   <header>
+    <a class="announcement" href="#download" data-nosnippet>
+      <img src="/images/sing.webp" width="30" height="30" alt="" />
+      <span><strong>A little launch gift.</strong> Lifetime Pro for the price of one year. <span class="deadline">Through January 11.</span></span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+    </a>
     <nav class="wrap flex items-center justify-between" aria-label="Main">
       <LogoMark />
       <div class="links">
@@ -56,8 +77,15 @@ const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.pianoe
 
     <section id="download" class="night text-center px-5">
       <img class="mx-auto rounded-[23%] mb-9 shadow-xl" src="/images/swift.webp" width="96" height="96" alt="Larkstep app icon" loading="lazy" />
-      <h2 class="display">Ready when <em>you are.</em></h2>
-      <p class="offer">Try five lessons free without an account. Replay them as often as you like, or continue with Pro.</p>
+      <div class="launch-offer" data-nosnippet>
+        <p class="label">Launch offer through <time datetime="2027-01-11">January 11, 2027</time></p>
+        <h2 class="display">One year’s price.<br /><em>A lifetime of music.</em></h2>
+        <p class="offer">Choose Lifetime Pro in the app for the price of one year. Pay once for all 61 lessons and every lesson we add.</p>
+      </div>
+      <div class="regular">
+        <h2 class="display">Ready when <em>you are.</em></h2>
+        <p class="offer">Try five lessons free without an account. Replay them as often as you like, or continue with Pro.</p>
+      </div>
       <div class="stores">
         <a href={APP_STORE_URL}>
           <svg width="24" height="28" viewBox="0 0 24 29" fill="currentColor" aria-hidden="true">
@@ -72,6 +100,7 @@ const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.pianoe
           <span><small>Get it on</small>Google Play</span>
         </a>
       </div>
+      <p class="free">Try five lessons free without an account.</p>
       <p class="release">Already using <strong>Absolute Ear</strong>? Update it without uninstalling to keep your progress.</p>
     </section>
   </main>
@@ -79,9 +108,28 @@ const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.pianoe
 </Layout>
 
 <style>
-  header {
+  .announcement, .launch-offer, .free, :global(.launch) .regular { display: none; }
+  :global(.launch) .launch-offer, :global(.launch) .free { display: block; }
+  :global(.launch) .announcement { display: flex; }
+  .announcement {
+    align-items: center;
+    justify-content: center;
+    gap: .75rem;
+    padding: .45rem 1rem;
+    background: #d2f6ec;
+    font-size: .925rem;
+    line-height: 1.4;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .announcement :is(img, svg) { flex-shrink: 0; }
+  .announcement:hover .deadline { text-decoration: underline; text-underline-offset: .2em; }
+  .announcement:focus-visible { outline-offset: -4px; }
+  .deadline { white-space: nowrap; }
+  header { position: relative; }
+  header nav {
     position: absolute;
-    inset: 0 0 auto;
+    inset: 100% 0 auto;
     z-index: 1;
     color: var(--color-ivory);
     padding-block: clamp(1.75rem, 2.5vw, 3rem);
@@ -130,6 +178,10 @@ const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.pianoe
     padding-block: clamp(4.5rem, 8vw, 8rem);
     background-image: radial-gradient(ellipse 57% 95% at 50% 0, #07545d, transparent);
   }
+  :global(.launch) #download { padding-block: clamp(3rem, 5vw, 5rem); }
+  .launch-offer .label { color: var(--color-mint); letter-spacing: .12em; }
+  .launch-offer .offer { text-wrap: balance; }
+  .free { margin-top: 1.25rem; color: #dce7eb; font-size: .925rem; }
   .offer { margin: 1.25rem auto 2rem; color: #dce7eb; max-width: 46ch; line-height: 1.6; font-size: 1.125rem; }
   .stores { display: flex; gap: .875rem; justify-content: center; flex-wrap: wrap; }
   .stores a {
@@ -162,7 +214,11 @@ const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.pianoe
     .try { padding: .85rem 1.3rem; }
   }
   @media (max-width: 760px) {
-    header { padding-block: 1.25rem; }
+    .announcement { font-size: .825rem; gap: .5rem; padding-inline: .75rem; }
+    .launch-offer .label { font-size: .7rem; letter-spacing: .08em; }
+    .launch-offer .display { font-size: min(10.6vw, 3.5rem); }
+    .launch-offer .offer { font-size: 1rem; }
+    header nav { padding-block: 1.25rem; }
     .links { display: none; }
     .get { font-size: .875rem; padding: .6rem 1rem; }
     .hero { padding: 8rem 0 min(83vw, 31rem); min-height: unset; text-align: center; }
